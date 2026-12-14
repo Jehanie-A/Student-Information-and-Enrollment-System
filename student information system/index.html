@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Information &amp; Enrollment System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Student Information &amp; Enrollment System</h1>
+      <p>Enter student and enrollment details below to view the integrated record.</p>
+    </header>
+
+    <!-- Integrated Input Form: Student Info + Enrollment Info -->
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Registration Form</h2>
+
+      <form id="enrollment-form" novalidate>
+        <fieldset class="form-section">
+          <legend>Student Information</legend>
+
+          <div class="form-group">
+            <label for="student-id">Student ID</label>
+            <input
+              type="text"
+              id="student-id"
+              name="studentId"
+              placeholder="e.g., 2026-001"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input
+              type="text"
+              id="full-name"
+              name="fullName"
+              placeholder="e.g., Juan Dela Cruz"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="course">Course</label>
+            <input
+              type="text"
+              id="course"
+              name="course"
+              placeholder="e.g., BS Information Technology"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="year-level">Year Level</label>
+            <select id="year-level" name="yearLevel" required>
+              <option value="">-- Select Year Level --</option>
+              <option value="First Year">First Year</option>
+              <option value="Second Year">Second Year</option>
+              <option value="Third Year">Third Year</option>
+              <option value="Fourth Year">Fourth Year</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Enrollment Information</legend>
+
+          <div class="form-group">
+            <label for="subject-name">Subject Name</label>
+            <input
+              type="text"
+              id="subject-name"
+              name="subjectName"
+              placeholder="e.g., Introduction to Computing"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="enrollment-status">Enrollment Status</label>
+            <select id="enrollment-status" name="enrollmentStatus" required>
+              <option value="">-- Select Status --</option>
+              <option value="Enrolled">Enrolled</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Validation feedback message -->
+        <p id="form-error" class="error-message" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Submit Record</button>
+          <button type="reset" id="reset-btn" class="btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Integrated Output Section: Displays Student & Enrollment Data Together -->
+    <section id="output-section" class="card" aria-labelledby="output-heading" hidden>
+      <h2 id="output-heading">Integrated Student &amp; Enrollment Record</h2>
+
+      <table class="record-table">
+        <tbody>
+          <tr class="section-row">
+            <th colspan="2">STUDENT INFORMATION</th>
+          </tr>
+          <tr>
+            <th>Student ID</th>
+            <td id="display-student-id"></td>
+          </tr>
+          <tr>
+            <th>Full Name</th>
+            <td id="display-full-name"></td>
+          </tr>
+          <tr>
+            <th>Course</th>
+            <td id="display-course"></td>
+          </tr>
+          <tr>
+            <th>Year Level</th>
+            <td id="display-year-level"></td>
+          </tr>
+
+          <tr class="section-row">
+            <th colspan="2">ENROLLMENT INFORMATION</th>
+          </tr>
+          <tr>
+            <th>Subject Name</th>
+            <td id="display-subject-name"></td>
+          </tr>
+          <tr>
+            <th>Enrollment Status</th>
+            <td>
+              <span id="display-enrollment-status" class="status-badge"></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
